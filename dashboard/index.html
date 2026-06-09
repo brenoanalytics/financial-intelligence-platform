@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Intelligence Platform Demo</title>
+  <style>
+    :root{--nav:#111827;--page:#f4f7fb;--card:#fff;--line:#d9e2ef;--text:#111827;--muted:#64748b;--blue:#2563eb;--green:#16834a;--red:#b42318;--amber:#b7791f;--teal:#0f766e}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--page);color:var(--text);letter-spacing:0}.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+    aside{background:var(--nav);color:#fff;padding:24px}.brand{font-weight:900;font-size:22px;line-height:1.15}.sub{color:#cbd5e1;font-size:12px;margin-top:8px}nav{margin-top:28px;display:grid;gap:8px}
+    nav button{display:block;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#dbeafe;font-weight:800;text-align:left;cursor:pointer;font:inherit}nav button.active,nav button:hover{background:#1f2937;border-color:rgba(255,255,255,.08)}
+    main{padding:28px}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}h1{margin:0;font-size:30px}p{margin:6px 0 0;color:var(--muted)}
+    .badge{background:#eaf1ff;color:#164aa5;border:1px solid #d7e5ff;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:900}.hidden{display:none!important}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(170px,1fr));gap:14px}.grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:1.2fr .8fr}
+    .card,.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 28px rgba(15,23,42,.06)}.card{padding:18px}.panel{padding:18px;margin-top:16px}
+    .label{font-size:12px;text-transform:uppercase;color:var(--muted);font-weight:900}.metric{font-size:28px;font-weight:950;margin-top:8px}.hint{font-size:12px;color:var(--muted);margin-top:6px}h2{font-size:18px;margin:0 0 14px}
+    table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #edf1f5;padding:12px 10px;text-align:left;font-size:13px}th{font-size:11px;text-transform:uppercase;color:#475569;background:#f8fafc}.value{text-align:right;font-weight:900}
+    .risk{border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900;display:inline-block;min-width:72px;text-align:center}.high{background:#fee2e2;color:#991b1b}.mid{background:#fef3c7;color:#92400e}.low{background:#dcfce7;color:#166534}
+    .bar-list{display:grid;gap:12px}.bar-row{display:grid;grid-template-columns:125px 1fr 120px;gap:10px;align-items:center}.bar-track{height:12px;border-radius:999px;background:#e7edf5;overflow:hidden}.bar-fill{height:100%;border-radius:999px;background:var(--blue)}.red{background:var(--red)}.amber{background:var(--amber)}.green{background:var(--green)}.teal{background:var(--teal)}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:850;color:#334155}.note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:8px;padding:12px;font-size:13px;line-height:1.45}
+    @media(max-width:900px){.shell{grid-template-columns:1fr}.grid,.grid.three,.grid.two{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand">Financial Intelligence Platform</div>
+    <div class="sub">Receivables | Collections | KPIs</div>
+    <nav>
+      <button class="active" data-page="dashboard" onclick="showPage('dashboard')">Executive Dashboard</button>
+      <button data-page="portfolio" onclick="showPage('portfolio')">Receivables Portfolio</button>
+      <button data-page="overdue" onclick="showPage('overdue')">Overdue Monitoring</button>
+      <button data-page="ranking" onclick="showPage('ranking')">Customer Ranking</button>
+      <button data-page="reports" onclick="showPage('reports')">Reports</button>
+    </nav>
+  </aside>
+  <main>
+    <section id="dashboard">
+      <div class="top"><div><h1>Receivables Intelligence Dashboard</h1><p>Demo view with synthetic financial data for portfolio presentation.</p></div><span class="badge">Executive view</span></div>
+      <div class="grid">
+        <div class="card"><div class="label">Total receivable</div><div class="metric">$ 1.42M</div><div class="hint">1,248 open invoices</div></div>
+        <div class="card"><div class="label">Overdue amount</div><div class="metric">$ 386K</div><div class="hint">27.2% of portfolio</div></div>
+        <div class="card"><div class="label">Overdue customers</div><div class="metric">184</div><div class="hint">Grouped by customer</div></div>
+        <div class="card"><div class="label">Expected recovery</div><div class="metric">$ 92K</div><div class="hint">Next 7 days</div></div>
+      </div>
+      <div class="grid two">
+        <div class="panel"><h2>Aging Curve</h2><div class="bar-list">
+          <div class="bar-row"><b>Current</b><div class="bar-track"><div class="bar-fill green" style="width:76%"></div></div><span>$ 768K</span></div>
+          <div class="bar-row"><b>1-30 days</b><div class="bar-track"><div class="bar-fill amber" style="width:38%"></div></div><span>$ 184K</span></div>
+          <div class="bar-row"><b>31-60 days</b><div class="bar-track"><div class="bar-fill amber" style="width:24%"></div></div><span>$ 116K</span></div>
+          <div class="bar-row"><b>61-90 days</b><div class="bar-track"><div class="bar-fill red" style="width:12%"></div></div><span>$ 58K</span></div>
+          <div class="bar-row"><b>90+ days</b><div class="bar-track"><div class="bar-fill red" style="width:6%"></div></div><span>$ 28K</span></div>
+        </div></div>
+        <div class="panel"><h2>Collection KPIs</h2><table><tr><th>KPI</th><th class="value">Value</th></tr><tr><td>Contacted customers</td><td class="value">62%</td></tr><tr><td>Payment promises</td><td class="value">41</td></tr><tr><td>Broken promises</td><td class="value">9</td></tr><tr><td>Legal escalation</td><td class="value">7</td></tr></table></div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="hidden">
+      <div class="top"><div><h1>Receivables Portfolio</h1><p>Complete synthetic portfolio split by status, source and due date.</p></div><span class="badge">1,248 invoices</span></div>
+      <div class="grid">
+        <div class="card"><div class="label">Current</div><div class="metric">$ 768K</div><div class="hint">812 invoices</div></div>
+        <div class="card"><div class="label">Due in 7 days</div><div class="metric">$ 138K</div><div class="hint">156 invoices</div></div>
+        <div class="card"><div class="label">Due in 30 days</div><div class="metric">$ 292K</div><div class="hint">280 invoices</div></div>
+        <div class="card"><div class="label">Average ticket</div><div class="metric">$ 1,138</div><div class="hint">Synthetic portfolio</div></div>
+      </div>
+      <div class="panel"><h2>Open Receivables</h2><table><thead><tr><th>Customer</th><th>Source</th><th>Document</th><th>Due date</th><th>Status</th><th class="value">Amount</th></tr></thead><tbody>
+        <tr><td>Central Fashion Outlet</td><td>ERP</td><td>INV-2406-018</td><td>2026-06-16</td><td>Open</td><td class="value">$ 24,500</td></tr>
+        <tr><td>Northline Retail Group</td><td>Funding Partner</td><td>REC-8841</td><td>2026-03-05</td><td>Overdue</td><td class="value">$ 18,940</td></tr>
+        <tr><td>Urban Market Supplies</td><td>Funding Partner</td><td>REC-9012</td><td>2026-05-11</td><td>Promise</td><td class="value">$ 8,720</td></tr>
+        <tr><td>Prime Apparel Co.</td><td>ERP</td><td>INV-2405-044</td><td>2026-03-20</td><td>Legal Review</td><td class="value">$ 16,520</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="overdue" class="hidden">
+      <div class="top"><div><h1>Overdue Monitoring</h1><p>Operational collections queue with customer-first prioritization.</p></div><span class="badge">184 customers</span></div>
+      <div class="filters"><span class="chip">Priority: overdue days</span><span class="chip">Then amount</span><span class="chip">Then broken promises</span></div>
+      <div class="grid three">
+        <div class="card"><div class="label">High risk</div><div class="metric">37</div><div class="hint">Customers above 60 days</div></div>
+        <div class="card"><div class="label">Promises today</div><div class="metric">12</div><div class="hint">Follow-up required</div></div>
+        <div class="card"><div class="label">Legal queue</div><div class="metric">7</div><div class="hint">Escalated cases</div></div>
+      </div>
+      <div class="panel"><h2>Collection Queue</h2><table><thead><tr><th>Customer</th><th>Invoices</th><th>Max overdue</th><th>Last action</th><th>Risk</th><th class="value">Amount</th></tr></thead><tbody>
+        <tr><td>Northline Retail Group</td><td>18</td><td>96 days</td><td>Payment promise requested</td><td><span class="risk high">High</span></td><td class="value">$ 42,860</td></tr>
+        <tr><td>Prime Apparel Co.</td><td>5</td><td>81 days</td><td>Legal review</td><td><span class="risk high">High</span></td><td class="value">$ 16,520</td></tr>
+        <tr><td>Blue Harbor Textiles</td><td>11</td><td>44 days</td><td>Contacted</td><td><span class="risk mid">Medium</span></td><td class="value">$ 31,240</td></tr>
+        <tr><td>Urban Market Supplies</td><td>7</td><td>29 days</td><td>Promise for next week</td><td><span class="risk low">Low</span></td><td class="value">$ 18,910</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="ranking" class="hidden">
+      <div class="top"><div><h1>Customer Ranking</h1><p>Largest overdue exposure grouped by customer.</p></div><span class="badge">Risk scoring</span></div>
+      <div class="panel"><h2>Top Exposure</h2><table><thead><tr><th>Rank</th><th>Customer</th><th>Segment</th><th>Invoices</th><th>Max overdue</th><th>Score</th><th class="value">Amount</th></tr></thead><tbody>
+        <tr><td>1</td><td>Northline Retail Group</td><td>Retail</td><td>18</td><td>96 days</td><td><span class="risk high">91</span></td><td class="value">$ 42,860</td></tr>
+        <tr><td>2</td><td>Blue Harbor Textiles</td><td>Wholesale</td><td>11</td><td>44 days</td><td><span class="risk mid">68</span></td><td class="value">$ 31,240</td></tr>
+        <tr><td>3</td><td>Urban Market Supplies</td><td>Distribution</td><td>7</td><td>29 days</td><td><span class="risk low">42</span></td><td class="value">$ 18,910</td></tr>
+        <tr><td>4</td><td>Prime Apparel Co.</td><td>Fashion</td><td>5</td><td>81 days</td><td><span class="risk high">84</span></td><td class="value">$ 16,520</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="reports" class="hidden">
+      <div class="top"><div><h1>Reports</h1><p>Demo report catalog for portfolio, collections and performance analytics.</p></div><span class="badge">Export layer</span></div>
+      <div class="grid three">
+        <div class="card"><div class="label">Portfolio report</div><div class="metric">XLSX</div><div class="hint">Open receivables and aging</div></div>
+        <div class="card"><div class="label">Collections report</div><div class="metric">XLSX</div><div class="hint">Notes, promises and statuses</div></div>
+        <div class="card"><div class="label">Executive summary</div><div class="metric">PDF</div><div class="hint">KPI snapshot for leadership</div></div>
+      </div>
+      <div class="panel"><h2>Governance Notes</h2><div class="note">This public demo uses only synthetic data. Real customer names, company files, credentials, API keys and operational spreadsheets are intentionally excluded from the repository.</div></div>
+    </section>
+  </main>
+</div>
+<script>
+function showPage(id){
+  document.querySelectorAll('main > section').forEach(section=>section.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(button=>button.classList.toggle('active',button.dataset.page===id));
+  document.title='Financial Intelligence Platform Demo - '+document.querySelector(`nav button[data-page="${id}"]`).textContent;
+}
+</script>
+</body>
+</html>
