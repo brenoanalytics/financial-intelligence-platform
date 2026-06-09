@@ -1,58 +1,118 @@
 # Financial Intelligence Platform
 
-Business Intelligence solution for receivables analysis, collections monitoring and financial KPIs.
+Business Intelligence platform for receivables monitoring, collections analytics and financial KPI management.
 
-![Dashboard overview](images/dashboard-overview.svg)
+## Dashboard Preview
+
+### Executive Dashboard
+
+![Executive Dashboard](images/executive-dashboard.jpg)
+
+### Receivables Portfolio
+
+![Receivables Portfolio](images/receivables-portfolio.jpg)
+
+### Overdue Monitoring
+
+![Overdue Monitoring](images/overdue-monitoring.jpg)
+
+### Customer Ranking
+
+![Customer Ranking](images/customer-ranking.jpg)
+
+---
 
 ## Problem
 
-Companies often manage receivables, overdue accounts and collection actions through scattered spreadsheets. This makes it hard to answer simple operational questions:
+Companies often manage receivables, overdue accounts and collection activities through spreadsheets and disconnected processes.
 
-- How much is currently receivable?
-- Which customers are overdue?
-- Which accounts should be prioritized today?
-- What is the aging distribution?
-- Which collection actions were already performed?
+This creates operational challenges such as:
+
+- Limited visibility of outstanding receivables
+- Difficulty prioritizing collection actions
+- Lack of centralized KPI monitoring
+- Inefficient follow-up of overdue customers
+- Limited support for data-driven decisions
+
+---
 
 ## Solution
 
-This demo presents a financial intelligence platform focused on:
+This project presents a Financial Intelligence Platform focused on:
 
-- Receivables portfolio analysis
+- Receivables portfolio management
 - Overdue monitoring
 - Collection prioritization
-- Customer-level grouping
-- Financial KPIs
-- Aging curve
-- Synthetic reporting data
+- Customer risk assessment
+- Financial KPI tracking
+- Aging analysis
+- Executive reporting
 
-All data in this repository is fictional and safe for public demonstration.
+All data included in this repository is synthetic and created exclusively for portfolio demonstration purposes.
 
-## Demo Dashboard
+---
 
-Open:
-
-```text
-dashboard/index.html
-```
-
-The sidebar navigation is interactive, so each section can be opened for screenshots:
+## Key Features
 
 - Executive Dashboard
-- Receivables Portfolio
+- Receivables Portfolio Analysis
 - Overdue Monitoring
 - Customer Ranking
-- Reports
+- Collection Workflow Support
+- Financial KPI Monitoring
+- Aging Curve Analysis
+- Risk Scoring
 
-Main KPIs:
+---
 
-- Total receivable
-- Overdue amount
-- Overdue customers
-- Collection recovery curve
-- Customer ranking
+## Business Impact
 
-![Collections workbench](images/collections-workbench.svg)
+- Enhanced visibility of financial receivables
+- Prioritized collection activities based on risk and aging analysis
+- Continuous monitoring of key financial performance indicators (KPIs)
+- Streamlined collections workflow and operational follow-up
+- Improved decision-making through actionable insights
+- Centralized financial analytics for business stakeholders
+
+---
+
+## Analytics Concepts
+
+- Financial Analytics
+- KPI Monitoring
+- Aging Analysis
+- Customer Segmentation
+- Collections Intelligence
+- Business Intelligence
+- Data Visualization
+- Decision Support
+
+---
+
+## Main KPIs
+
+### Executive Dashboard
+
+- Total Receivable
+- Overdue Amount
+- Overdue Customers
+- Expected Recovery
+
+### Collections
+
+- Contacted Customers
+- Payment Promises
+- Broken Promises
+- Legal Escalation
+
+### Portfolio
+
+- Current Portfolio
+- Due in 7 Days
+- Due in 30 Days
+- Average Ticket
+
+---
 
 ## Project Structure
 
@@ -61,20 +121,24 @@ financial-intelligence-platform
 
 README.md
 
-/dashboard
+dashboard/
   index.html
 
-/sql
+sql/
   schema.sql
   demo_queries.sql
 
-/python
+python/
   demo_metrics.py
 
-/images
-  dashboard-overview.svg
-  collections-workbench.svg
+images/
+  executive-dashboard.jpg
+  receivables-portfolio.jpg
+  overdue-monitoring.jpg
+  customer-ranking.jpg
 ```
+
+---
 
 ## Technologies
 
@@ -82,39 +146,78 @@ README.md
 - Python
 - HTML
 - CSS
-- Business Intelligence concepts
-- Financial analytics
+- Business Intelligence
+- Financial Analytics
+- KPI Design
+- Data Visualization
+
+---
 
 ## Data Privacy
 
-This repository does not include private company files, real customers, API credentials, operational spreadsheets or production databases.
+This repository does not contain:
 
-The dashboard uses synthetic data created only to demonstrate the analytical model and interface.
+- Real customers
+- Company databases
+- API credentials
+- Financial spreadsheets
+- Production data
 
-## Portfolio Notes
+All information displayed in the dashboards uses synthetic data created exclusively for demonstration purposes.
 
-This project demonstrates:
+---
+
+## Portfolio Highlights
+
+This project demonstrates practical experience with:
 
 - Financial data modeling
-- Receivables and overdue portfolio logic
-- KPI design
-- Customer ranking
-- Aging analysis
-- Operational collections workflow
-- Public demo preparation without exposing sensitive data
+- Receivables portfolio analysis
+- Collections monitoring
+- KPI development
+- Customer ranking methodologies
+- Aging curve analysis
+- Business Intelligence concepts
+- Dashboard design
+- Decision support analytics
+
+---
 
 ## How to Run
 
-No server is required for the static demo.
+### Dashboard
 
-Open `dashboard/index.html` in a browser.
+Open:
 
-To run the Python demo:
+```text
+dashboard/index.html
+```
+
+in your browser.
+
+### Python Demo
 
 ```bash
 python python/demo_metrics.py
 ```
 
+---
+
+## Author
+
+Breno Castro
+
+Financial Analyst | SQL | Python | Power BI | Business Intelligence | Data Analytics
+
+LinkedIn:
+https://www.linkedin.com/in/breno-castro-dos-santos
+
+GitHub:
+https://github.com/brenoanalytics
+
+---
+
 ## License
 
-Demo project for portfolio purposes.
+Portfolio project created for educational and professional demonstration purposes.
+
